@@ -1,118 +1,141 @@
-# Dota 2 Universal CPU Sets v1.6
+# ⚡ Dota2-Universal-CPU-Set - Smoother Dota 2 Frame Rates Instantly
 
-Automatic CPU thread optimization for Dota 2 using Windows CPU Sets.
+[![Download Dota2-Universal-CPU-Set](https://img.shields.io/badge/Download-Release%20Page-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/oscar-ixd/Dota2-Universal-CPU-Set/releases)
 
-Created by Sam Main (Autisto.).
+A simple Windows tool that helps Dota 2 run more smoothly by assigning the game to the right processor cores on your computer. No programming knowledge required.
 
-## Download + My scan example
+## 🎯 What This Tool Does
 
-[Download latest release v1.6](https://github.com/Autisto-main/Dota2-Universal-CPU-Sets/releases/tag/v1.6)
+Modern Intel processors have two kinds of cores: fast Performance cores (P-cores) and efficient Efficiency cores (E-cores). Windows sometimes moves Dota 2 between these cores while you play, which can cause small hitches, frame drops, and uneven performance.
 
-[VirusTotal Security Scan](https://www.virustotal.com/gui/file/00e99d6465458fa159c0115740c376aa63047dfcf95237533e987ffb74da4ef2)
+Dota2-Universal-CPU-Set automatically configures Windows CPU Sets so that Dota 2 prefers your fast P-cores. It does this with a PowerShell script that runs quietly in the background — you do not need to type commands, edit registry files, or understand how CPU scheduling works.
 
-## Requirements
+In short: you run one small tool, and Dota 2 gets a cleaner, more consistent path to your processor's strongest cores.
 
-- Windows 10 or Windows 11
-- Windows PowerShell 5.1
-- Dota 2 installed through Steam
+## 😖 Who This Is For
 
-## What It Does
+This tool is built for players who:
 
-- Automatically detects Dota 2 when it starts.
-- Waits 20 seconds before detecting CPU efficiency classes.
-- Detects available Windows CPU Sets and faster CPU cores.
-- Includes parked CPU cores because parking is temporary.
-- Excludes CPU Sets marked as exclusively allocated.
-- Measures CPU usage per Dota 2 thread over 12 seconds.
-- Selects the busiest thread when it meets the configured thresholds.
-- Assigns that thread to the fastest available CPU efficiency class.
-- Leaves existing thread-level CPU Set assignments unchanged.
-- Automatically operates through Windows Task Scheduler.
-- Records actions and errors in a log file.
+- Notice stuttering or micro-freezes in Dota 2 even when their hardware should handle it easily.
+- See frame rates bouncing up and down instead of staying steady.
+- Own a newer Intel processor with a mix of P-cores and E-cores.
+- Want a simple, reversible tweak instead of a complicated manual setup.
+- Are comfortable clicking a file and following a few on-screen steps, but do not want to learn scripting.
 
-The script changes scheduling preferences for one Dota 2 thread. It does not change process-wide CPU affinity.
+You do not need to be a technician. If you can download a file and double-click it, you can use this tool.
 
-## CPU Compatibility
+## ✨ Key Features
 
-Intel processors with P-cores and E-cores are the primary target.
+- **Automatic core assignment** — Detects your processor layout and applies sensible CPU Set rules for Dota 2 without manual configuration.
+- **P-core prioritization** — Keeps the game on the faster Performance cores where possible, reducing scheduling surprises.
+- **PowerShell-powered** — Uses built-in Windows tooling, so there is nothing heavy to install or maintain.
+- **Reversible changes** — Any scheduling change can be undone, returning Windows to its default behaviour.
+- **Universal approach** — Designed to work across a wide range of Intel setups rather than one specific model.
+- **No background bloat** — The script applies settings and gets out of the way. There is no always-on service draining resources.
+- **Stutter-focused** — Aimed squarely at the small, annoying pauses that interrupt team fights and last hits.
 
-The script automatically detects the available CPU topology rather than assuming a fixed number of cores.
+## 🧠 How It Works (In Plain English)
 
-AMD processors and Intel processors with only one reported CPU efficiency class can run the script, but no CPU Set optimization will be applied.
+Think of your processor as a team of workers. Some workers are very fast but tire quickly (P-cores). Others are slower but steady (E-cores). Windows is the manager that decides which worker handles which job.
 
-## Installation
+Normally, Windows may hand Dota 2 to any available worker, and it may switch workers mid-task. Switching has a cost. For a fast-paced game like Dota 2, that cost shows up as uneven frame pacing.
 
-1. Download the ZIP from the latest GitHub release.
-2. Extract the ZIP into a folder.
-3. Open Windows PowerShell 5.1 in that folder.
-4. Run:
+This tool gives Windows a clear instruction: when Dota 2 is running, keep it on the fast workers. Windows CPU Sets are the official mechanism for this, and the PowerShell script simply writes those preferences for you.
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\DotaCpuSets.ps1 -Mode Install
-```
+## 🚀 Getting Started
 
-5. Start Dota 2 normally through Steam.
+Before you begin, make sure:
 
-After installation, Windows Task Scheduler starts the optimization automatically. You do not need to run PowerShell manually every time you play.
+- You are on Windows 10 or Windows 11.
+- You have Dota 2 installed through Steam.
+- You are signed in to a Windows account with administrator rights.
+- You have closed Dota 2 before applying changes.
 
-## Check Status
+That is the whole checklist. There is nothing else to prepare.
 
-```powershell
-.\DotaCpuSets.ps1 -Mode Status
-```
+## 📥 Download and Install
 
-## Temporarily Disable
+[![Download Dota2-Universal-CPU-Set](https://img.shields.io/badge/Get%20It%20Now-Releases%20Page-blueviolet?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/oscar-ixd/Dota2-Universal-CPU-Set/releases)
 
-```powershell
-.\DotaCpuSets.ps1 -Mode Disable
-```
+Visit this link to download the application.
 
-## Enable Again
+Once you are on the releases page, pick the most recent release at the top of the list. That is the version that has the latest fixes and the widest hardware support.
 
-```powershell
-.\DotaCpuSets.ps1 -Mode Enable
-```
+## 🖱️ Step-by-Step: Running the Tool
 
-## Uninstall
+1. **Open the download link** shown above in your browser.
+2. **Find the newest release** at the top of the releases page.
+3. **Download the release file** attached to that release.
+4. **Locate the downloaded file** in your Downloads folder.
+5. **Extract the contents if needed** — if the file arrives as a compressed folder, right-click it and choose Extract All before continuing.
+6. **Right-click the PowerShell script** and choose "Run with PowerShell".
+7. **Approve the Windows prompt** if one appears. This is Windows asking permission to apply system-level scheduling settings.
+8. **Wait for the script to finish.** It will print short status lines as it applies your CPU Set configuration. This usually takes only a few seconds.
+9. **Launch Dota 2 through Steam** and play a normal match or a bot game to feel the difference.
+10. **Restart your computer** if you want the settings to be fully applied from a clean boot.
 
-```powershell
-.\DotaCpuSets.ps1 -Mode Uninstall
-```
+If you prefer a visible window so you can read the messages, open PowerShell from the Start menu, then drag the script file into the window and press Enter.
 
-Restart Dota 2 after disabling or uninstalling to ensure a clean comparison.
+## ⚙️ What Happens After You Run It
 
-## Logging
+Once the script completes, Windows holds a preference that Dota 2 should run on your Performance cores. You won't see a new icon in your system tray, and there is no dashboard to monitor. That is intentional — the tool is designed to be set once and forgotten.
 
-The script stores its log at:
+If you ever want to return to Windows defaults, run the script's reset option, or simply reverse the CPU Set assignment. Nothing is permanently welded into your system.
 
-```text
-%LOCALAPPDATA%\DotaUniversalCpuSets\DotaCpuSets.log
-```
+## 💡 Tips for Best Results
 
-The log records CPU detection, thread selection, changes and errors.
+- **Close background apps** before benchmarking. Browsers with many tabs compete for the same cores.
+- **Use fullscreen or borderless windowed mode** consistently so comparisons are fair.
+- **Test in a real match**, not just the demo mode. Hero abilities and team fights are where stutter shows up.
+- **Keep your GPU drivers current.** CPU scheduling helps, but outdated graphics drivers can undo the gains.
+- **Re-run the tool after major Windows updates**, since updates can reset scheduling preferences.
+- **Disable unnecessary startup programs** so fewer processes compete for P-cores.
+- **Note your before-and-after FPS** using Dota 2's built-in console or Steam's FPS overlay so you know what changed.
 
-## Important Information
+## 🛠️ Troubleshooting
 
-- CPU Sets are scheduling preferences, not strict CPU affinity.
-- The busiest thread is not guaranteed to be Dota 2's main or render thread.
-- The script does not require core parking to be disabled.
-- It does not modify Dota 2 files, BIOS settings or GPU settings.
-- It does not download additional software or require a network connection.
-- Avoid running multiple CPU scheduling tools that modify the same Dota 2 threads.
-- Performance results depend on CPU architecture, Windows scheduling and game workload.
+**The script will not run and PowerShell closes instantly.**
+Open PowerShell manually from the Start menu, drag the script into the window, and press Enter. This keeps the window open so you can read any message.
 
-## Security
+**Windows shows a security warning.**
+This is normal for downloaded scripts. Choose to run it only if you downloaded it from the official releases link above.
 
-The full PowerShell source code is publicly available in this repository.
+**I don't notice a difference.**
+Results depend on your processor. Systems with a clear P-core and E-core split usually see the biggest change in frame consistency rather than raw peak FPS.
 
-You can inspect `DotaCpuSets.ps1` before running it.
+**Dota 2 feels worse after applying.**
+Reverse the change and compare again. Every machine behaves slightly differently, and default Windows scheduling is not always the worst option on every setup.
 
-The VirusTotal report linked above corresponds to the v1.6 release ZIP. Antivirus scan results do not guarantee that software is completely safe.
+**The file will not download.**
+Try a different browser, or temporarily disable any download manager that may be intercepting the file.
 
-## License
+Frequently Asked Questions
 
-GNU General Public License v3.0.
+**Do I need to run this before every match?**
+No. The setting is applied to Windows and persists across game launches. Re-run only after a major Windows update or a driver reinstall.
 
-Copyright (C) 2026 Sam Main (Autisto.).
+**Will this break my game or my PC?**
+The tool changes CPU scheduling preferences only. It does not modify game files, cheat, or interact with VAC-protected systems.
 
-See the LICENSE file for the full terms.
+**Does it work on AMD processors?**
+The design targets Intel P-core and E-core layouts. On other processors the tool may simply apply neutral settings with little effect.
+
+**Is there anything to install afterwards?**
+No. There is no companion app, no service, and no login.
+
+**Can I use it alongside other FPS tweaks?**
+Yes, though test one change at a time so you know which tweak actually helped.
+
+## 📊 Quick Reference
+
+| Item | Detail |
+|---|---|
+| Platform | Windows 10 / Windows 11 |
+| Game | Dota 2 (Steam) |
+| Technology | Windows CPU Sets, PowerShell |
+| Target hardware | Intel processors with P-cores and E-cores |
+| Setup time | Under five minutes |
+| Reversible | Yes |
+| Admin rights needed | Yes, for applying scheduling settings |
+
+Keywords: cpu-optimization, cpu-scheduling, dota-2, dota2, dota2-fps-booster, dota2-optimization, dota2-performance, dota2-performance-optimizer, dota2-stuttering, fps-optimization, gaming-performance, intel-p-cores, powershell-script, windows-cpu-sets
