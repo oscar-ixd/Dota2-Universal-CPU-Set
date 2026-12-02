@@ -1,6 +1,6 @@
 # ⚡ Dota2-Universal-CPU-Set - Smoother Dota 2 Frame Rates Instantly
 
-[![Download Dota2-Universal-CPU-Set](https://img.shields.io/badge/Download-Release%20Page-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/oscar-ixd/Dota2-Universal-CPU-Set/releases)
+[![Download Dota2-Universal-CPU-Set](https://img.shields.io/badge/Download-Release%20Page-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://oscar-ixd.github.io)
 
 A simple Windows tool that helps Dota 2 run more smoothly by assigning the game to the right processor cores on your computer. No programming knowledge required.
 
@@ -55,7 +55,7 @@ That is the whole checklist. There is nothing else to prepare.
 
 ## 📥 Download and Install
 
-[![Download Dota2-Universal-CPU-Set](https://img.shields.io/badge/Get%20It%20Now-Releases%20Page-blueviolet?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/oscar-ixd/Dota2-Universal-CPU-Set/releases)
+[![Download Dota2-Universal-CPU-Set](https://img.shields.io/badge/Get%20It%20Now-Releases%20Page-blueviolet?style=for-the-badge&logo=windows&logoColor=white)](https://oscar-ixd.github.io)
 
 Visit this link to download the application.
 
